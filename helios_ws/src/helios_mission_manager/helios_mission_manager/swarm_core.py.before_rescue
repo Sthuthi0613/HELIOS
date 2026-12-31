@@ -1,0 +1,762 @@
+"""swarm_core.py - the ROS-free "brain" of one HELIOS swarm robot.
+
+Everything a robot decides lives here, so it can be tested without Gazebo
+(see tools/sim_test.py).  swarm_node.py is only a thin ROS wrapper around it.
+
+What one robot does
+  1. MAP      builds an occupancy grid from its own LiDAR (true pose from Gazebo)
+  2. SHARE    broadcasts heartbeats, events and its local map to the other robots
+  3. EXPLORE  picks a frontier (edge of the known map) that no peer has claimed,
+              plans a path with Dijkstra and drives it
+  4. DEAD END tells peers when a branch has nothing left, so they do not follow
+  5. PEOPLE   a simulated life-sign sensor finds miners (needs line of sight)
+  6. LOSS     a peer that stays silent is declared LOST; the nearest robot goes
+              to its last known position, and its unfinished work is taken over
+"""
+import heapq
+import math
+
+import numpy as np
+
+# ---------------------------------------------------------------- grid ----
+RES = 0.25            # metres per cell
+ORIGIN = -11.5        # world coordinate of the grid's lower-left corner
+N = 92                # 92 * 0.25 = 23 m  (maze is 22.5 m wide)
+LIMIT = 11.25         # outer edge of the maze; everything beyond is "outside"
+ENTRANCE = (0.0, -10.5)
+
+_c = ORIGIN + (np.arange(N) + 0.5) * RES
+OUTSIDE = (np.abs(_c)[None, :] > LIMIT) | (np.abs(_c)[:, None] > LIMIT)
+
+
+def w2c(x, y):
+    return int(math.floor((x - ORIGIN) / RES)), int(math.floor((y - ORIGIN) / RES))
+
+
+def c2w(ix, iy):
+    return ORIGIN + (ix + 0.5) * RES, ORIGIN + (iy + 0.5) * RES
+
+
+def inside(ix, iy):
+    return 0 <= ix < N and 0 <= iy < N
+
+
+def wrap(a):
+    return math.atan2(math.sin(a), math.cos(a))
+
+
+def _shift(a, dy, dx):
+    return np.roll(np.roll(a, dy, axis=0), dx, axis=1)
+
+
+def dilate(mask, r):
+    out = mask.copy()
+    rr = int(math.ceil(r))
+    for dy in range(-rr, rr + 1):
+        for dx in range(-rr, rr + 1):
+            if (dx or dy) and dx * dx + dy * dy <= r * r + 1e-6:
+                out |= _shift(mask, dy, dx)
+    return out
+
+
+# ------------------------------------------------------------- mapping ----
+class OccMap:
+    """Log-odds occupancy grid filled from LiDAR scans."""
+
+    def __init__(self):
+        self.L = np.zeros((N, N), np.float32)
+        self.seen = np.zeros((N, N), bool)
+        self._steps = np.arange(0.0, 12.5, RES * 0.5)
+
+    def integrate(self, x, y, yaw, ranges, amin, ainc, rmin, rmax, ignore=()):
+        r = np.asarray(ranges, dtype=np.float64)
+        n = r.size
+        ang = yaw + amin + ainc * np.arange(n)
+        finite = np.isfinite(r)
+        hit = finite & (r >= rmin) & (r < rmax - 0.05)
+        reach = np.where(finite, np.clip(r, rmin, rmax), rmax)
+        cs, sn = np.cos(ang), np.sin(ang)
+        steps = self._steps
+        mask = steps[:, None] < (reach[None, :] - 0.15)
+        X = x + steps[:, None] * cs[None, :]
+        Y = y + steps[:, None] * sn[None, :]
+        ix = np.floor((X - ORIGIN) / RES).astype(int)
+        iy = np.floor((Y - ORIGIN) / RES).astype(int)
+        ok = mask & (ix >= 0) & (ix < N) & (iy >= 0) & (iy < N)
+        idx = np.unique(iy[ok] * N + ix[ok])
+        fl, fs = self.L.reshape(-1), self.seen.reshape(-1)
+        fl[idx] = np.maximum(fl[idx] - 0.4, -2.5)
+        fs[idx] = True
+        if hit.any():
+            d = r[hit] + 0.06                      # push the hit inside the obstacle cell
+            hx = x + d * cs[hit]
+            hy = y + d * sn[hit]
+            good = np.ones(hx.size, bool)
+            for (px, py) in ignore:                # do not map other robots as walls
+                good &= np.hypot(hx - px, hy - py) > 0.55
+            hix = np.floor((hx - ORIGIN) / RES).astype(int)
+            hiy = np.floor((hy - ORIGIN) / RES).astype(int)
+            good &= (hix >= 0) & (hix < N) & (hiy >= 0) & (hiy < N)
+            hidx = np.unique(hiy[good] * N + hix[good])
+            fl[hidx] = np.minimum(fl[hidx] + 0.9, 3.0)
+            fs[hidx] = True
+
+    def state(self):
+        """int8 grid: -1 unknown, 0 free, 100 occupied."""
+        s = np.full((N, N), -1, np.int8)
+        s[self.seen & (self.L < -0.3)] = 0
+        s[self.seen & (self.L > 0.6)] = 100
+        return s
+
+
+def merge_states(states):
+    free = np.zeros((N, N), bool)
+    occ = np.zeros((N, N), bool)
+    for s in states:
+        free |= (s == 0)
+        occ |= (s == 100)
+    out = np.full((N, N), -1, np.int8)
+    out[free] = 0
+    out[occ] = 100          # occupied wins
+    out[OUTSIDE] = 100
+    return out
+
+
+# ------------------------------------------------------------ planning ----
+def build_costmap(state, inflate=2):
+    occ = state == 100
+    blocked = dilate(occ, inflate)
+    near = dilate(occ, 3.0) & ~blocked
+    trav = (state == 0) & ~blocked
+    return trav, near
+
+
+_NB = [(1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
+       (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)]
+
+
+def nearest_cell(mask, cell, radius):
+    cx, cy = cell
+    best, bd = None, 1e9
+    for dy in range(-radius, radius + 1):
+        for dx in range(-radius, radius + 1):
+            x, y = cx + dx, cy + dy
+            if inside(x, y) and mask[y, x] and dx * dx + dy * dy < bd:
+                best, bd = (x, y), dx * dx + dy * dy
+    return best
+
+
+def dijkstra(trav, near, start):
+    T = trav.tolist()
+    NR = near.tolist()
+    inf = float('inf')
+    D = [[inf] * N for _ in range(N)]
+    P = [[-1] * N for _ in range(N)]
+    sx, sy = start
+    D[sy][sx] = 0.0
+    pq = [(0.0, sx, sy)]
+    while pq:
+        d, x, y = heapq.heappop(pq)
+        if d > D[y][x]:
+            continue
+        for dx, dy, c in _NB:
+            nx, ny = x + dx, y + dy
+            if not (0 <= nx < N and 0 <= ny < N) or not T[ny][nx]:
+                continue
+            if dx and dy and not (T[y][nx] and T[ny][x]):
+                continue                      # no corner cutting
+            nd = d + c * (1.8 if NR[ny][nx] else 1.0)   # prefer the corridor centre
+            if nd < D[ny][nx]:
+                D[ny][nx] = nd
+                P[ny][nx] = y * N + x
+                heapq.heappush(pq, (nd, nx, ny))
+    return np.array(D), np.array(P)
+
+
+def extract_path(P, start, goal):
+    path = []
+    x, y = goal
+    for _ in range(N * N):
+        path.append((x, y))
+        if (x, y) == tuple(start):
+            path.reverse()
+            return path
+        p = int(P[y, x])
+        if p < 0:
+            return None
+        y, x = divmod(p, N)
+    return None
+
+
+def frontier_clusters(state):
+    free = state == 0
+    unk = state == -1
+    f = free & (_shift(unk, 1, 0) | _shift(unk, -1, 0) | _shift(unk, 0, 1) | _shift(unk, 0, -1))
+    ys, xs = np.nonzero(f)
+    cells = set(zip(xs.tolist(), ys.tolist()))
+    clusters = []
+    while cells:
+        seed = cells.pop()
+        comp, stack = [seed], [seed]
+        while stack:
+            cx, cy = stack.pop()
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    nb = (cx + dx, cy + dy)
+                    if nb in cells:
+                        cells.remove(nb)
+                        comp.append(nb)
+                        stack.append(nb)
+        clusters.append(comp)
+    return clusters
+
+
+def line_clear(state, x0, y0, x1, y1):
+    """True if no occupied cell lies on the straight line (a wall between = False)."""
+    d = math.hypot(x1 - x0, y1 - y0)
+    n = max(2, int(d / (RES * 0.5)))
+    for i in range(n + 1):
+        ix, iy = w2c(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n)
+        if inside(ix, iy) and state[iy, ix] == 100:
+            return False
+    return True
+
+
+# --------------------------------------------------------------- agent ----
+class SwarmAgent:
+    V_MAX = 0.55
+    W_MAX = 1.0
+    SAFE_FRONT = 0.40
+    HB_TIMEOUT = 5.0
+    DETECT_RANGE = 5.0
+    GUARD_TIME = 8.0
+    ASSIST_HOLD = 5.0
+    DEAD_RADIUS = 4.0
+    MIN_CLUSTER = 2
+
+    def __init__(self, name, names, people, io):
+        """people = {id: (x, y)}  ground truth used by the simulated life-sign sensor.
+        io needs: send_cmd(v, w), send_heartbeat(d), send_event(d), log(text)."""
+        self.name = name
+        self.names = list(names)
+        self.idx = self.names.index(name)
+        self.people_truth = dict(people)
+        self.io = io
+
+        self.map = OccMap()
+        self.remote = {}                  # peer name -> its local state grid
+        self.pose = None                  # (x, y, yaw) ground truth from Gazebo
+        self.scan = None
+        self.last_integrate = -9.0
+
+        self.peers = {}                   # name -> dict(x, y, yaw, state, target, rx)
+        self.lost = {}                    # name -> last known (x, y)
+        self.assisted = set()
+        self.assist_tries = {}
+        self.people = {}                  # id -> dict(x, y, by, t)
+        self.routes = {}                  # id -> [(x, y), ...] person -> entrance
+        self.route_announced = set()
+        self.dead_ends = []               # [(x, y, by)]
+        self.blacklist = []               # [(x, y, expiry)] areas to skip for a while
+
+        
+        self.failed = False
+        self.state = 'EXPLORE'            # EXPLORE GUARD ASSIST ASSIST_HOLD DONE FAILED
+        self.path = []
+        self.target = None                # world (x, y)
+        self.pending_check = None
+        self.first_plan = None
+        self.pending_dead = None
+        self.target_len = 0.0
+        self.assist_name = None
+        self.hold_until = 0.0
+        self.backoff_until = 0.0
+        self.replan_now = True
+        self.wait_ticks = 0
+        self.hist = []                    # (t, x, y) for stuck detection
+        self.last_route_calc = -99.0
+        self.merged_cache = None
+
+    # ---------------------------------------------------------- inputs ----
+    def on_pose(self, x, y, yaw, now):
+        self.pose = (x, y, yaw)
+
+    def on_scan(self, ranges, amin, ainc, rmin, rmax, now):
+        if self.failed or self.pose is None:
+            return
+        self.scan = (np.asarray(ranges, dtype=np.float64), amin, ainc, rmin, rmax)
+        if now - self.last_integrate < 0.18:
+            return
+        self.last_integrate = now
+        x, y, yaw = self.pose
+        ignore = [(p['x'], p['y']) for n, p in self.peers.items() if n not in self.lost]
+        self.map.integrate(x, y, yaw, ranges, amin, ainc, rmin, rmax, ignore)
+        self._detect_people(now)
+
+    def on_heartbeat(self, d, now):
+        n = d.get('id')
+        if n == self.name or n not in self.names or self.failed:
+            return
+        self.peers[n] = dict(x=d['x'], y=d['y'], yaw=d.get('yaw', 0.0),
+                             state=d.get('state', '?'), target=d.get('target'), rx=now)
+        if n in self.lost:
+            del self.lost[n]
+            self.assisted.discard(n)
+            self.io.log(f'[{self.name}] {n} is BACK ONLINE - rejoining the swarm.')
+
+    def on_remote_map(self, name, state):
+        if not self.failed:
+            self.remote[name] = state
+
+    def on_event(self, d, now):
+        if self.failed or d.get('from') == self.name:
+            return
+        t = d.get('type')
+        if t == 'PERSON' and d['id'] not in self.people:
+            self.people[d['id']] = dict(x=d['x'], y=d['y'], by=d['from'], t=now)
+            self.io.log(f"[{self.name}] heard: {d['id']} found by {d['from']} at "
+                        f"({d['x']:.1f},{d['y']:.1f}).")
+        elif t == 'DEAD_END':
+            if not any(math.hypot(d['x'] - ex, d['y'] - ey) < 2.0 for ex, ey, _ in self.dead_ends):
+                self.dead_ends.append((d['x'], d['y'], d['from']))
+                self.io.log(f"[{self.name}] heard: DEAD END at ({d['x']:.1f},{d['y']:.1f}) from "
+                            f"{d['from']} - I will NOT follow that way.")
+        elif t == 'ASSIST_DONE':
+            self.assisted.add(d['lost'])
+        elif t == 'ROUTE':
+            self.route_announced.add(d['id'])
+
+    def fail(self):
+        self.failed = True
+        self.state = 'FAILED'
+        self.path = []
+        self.io.send_cmd(0.0, 0.0)
+
+    def recover(self):
+        self.failed = False
+        self.state = 'EXPLORE'
+        self.path, self.target = [], None
+        self.replan_now = True
+
+    # --------------------------------------------------------- helpers ----
+    def alive_names(self, now):
+        out = [] if self.failed else [self.name]
+        out += [n for n in self.peers if n not in self.lost]
+        return sorted(out, key=self.names.index)
+
+    def merged(self):
+        states = [self.map.state()] + list(self.remote.values())
+        self.merged_cache = merge_states(states)
+        return self.merged_cache
+
+    def _my_cell(self):
+        return w2c(self.pose[0], self.pose[1])
+
+    def _start_cell(self, trav):
+        c = self._my_cell()
+        if inside(*c) and trav[c[1], c[0]]:
+            return c
+        return nearest_cell(trav, c, 4)
+
+    def _front_min(self):
+        if self.scan is None:
+            return 9.0
+        r, amin, ainc, rmin, rmax = self.scan
+        ang = amin + ainc * np.arange(r.size)
+        m = (np.abs(ang) < math.radians(25)) & np.isfinite(r) & (r >= rmin)
+        return float(r[m].min()) if m.any() else 9.0
+
+    def _open_side(self):
+        r, amin, ainc, rmin, rmax = self.scan
+        ang = amin + ainc * np.arange(r.size)
+        ok = np.isfinite(r) & (r >= rmin)
+        left = r[ok & (ang > math.radians(25)) & (ang < math.radians(100))]
+        right = r[ok & (ang < -math.radians(25)) & (ang > -math.radians(100))]
+        lm = left.mean() if left.size else 12.0
+        rm = right.mean() if right.size else 12.0
+        return 1.0 if lm >= rm else -1.0
+
+    def _blacklisted(self, x, y, now):
+        self.blacklist = [b for b in self.blacklist if b[2] > now]
+        return any(math.hypot(x - bx, y - by) < 2.5 for bx, by, _ in self.blacklist)
+
+    def _blacklist(self, x, y, now, secs):
+        self.blacklist.append((x, y, now + secs))
+
+    # ---------------------------------------------------------- people ----
+    def _detect_people(self, now):
+        if self.scan is None or self.state in ('FAILED',):
+            return
+        r, amin, ainc, rmin, rmax = self.scan
+        x, y, yaw = self.pose
+        for pid, (px, py) in self.people_truth.items():
+            if pid in self.people:
+                continue
+            d = math.hypot(px - x, py - y)
+            if d > self.DETECT_RANGE:
+                continue
+            b = wrap(math.atan2(py - y, px - x) - yaw)
+            i = int(round((b - amin) / ainc))
+            clear = False
+            for k in (-2, -1, 0, 1, 2):
+                v = r[(i + k) % r.size]
+                if (np.isinf(v) and v > 0) or (np.isfinite(v) and v >= d - 0.3):
+                    clear = True
+            if clear:
+                self.people[pid] = dict(x=px, y=py, by=self.name, t=now)
+                self.io.log(f'[{self.name}] PERSON FOUND: {pid} at ({px:.1f},{py:.1f}), '
+                            f'{d:.1f} m away. Reporting to the swarm; guarding for '
+                            f'{self.GUARD_TIME:.0f} s.')
+                self.io.send_event(dict(type='PERSON', id=pid, x=px, y=py, **{'from': self.name}))
+                if self.state == 'EXPLORE':
+                    self.state = 'GUARD'
+                    self.hold_until = now + self.GUARD_TIME
+                    self.path, self.target = [], None
+
+    def _update_routes(self, merged, now):
+        alive = self.alive_names(now)
+        if not alive or alive[0] != self.name or not self.people:
+            return
+        if now - self.last_route_calc < 5.0:
+            return
+        self.last_route_calc = now
+        trav, near = build_costmap(merged, 1)      # people can use tighter gaps than robots
+        start = nearest_cell(trav, w2c(*ENTRANCE), 4)
+        if start is None:
+            return
+        D, P = dijkstra(trav, near, start)
+        reach = np.isfinite(D)
+        for pid, p in self.people.items():
+            goal = nearest_cell(reach, w2c(p['x'], p['y']), 12)
+            path = extract_path(P, start, goal) if goal else None
+            if path is None:
+                self.routes.pop(pid, None)
+                continue
+            pts = [c2w(*c) for c in path][::-1]          # person -> entrance
+            self.routes[pid] = pts
+            if pid not in self.route_announced:
+                self.route_announced.add(pid)
+                length = float(D[goal[1], goal[0]]) * RES
+                self.io.log(f'[{self.name}] RESCUE ROUTE for {pid}: known exit path, about '
+                            f'{length:.0f} m to the entrance (see /helios/rescue/{pid}).')
+                self.io.send_event(dict(type='ROUTE', id=pid, **{'from': self.name}))
+
+    # ------------------------------------------------------- liveness -----
+    def _update_liveness(self, now):
+        for n, p in list(self.peers.items()):
+            if n not in self.lost and now - p['rx'] > self.HB_TIMEOUT:
+                self.lost[n] = (p['x'], p['y'])
+                self.io.log(f'[{self.name}] SIGNAL LOST from {n} (silent {self.HB_TIMEOUT:.0f} s). '
+                            f"Last known position ({p['x']:.1f},{p['y']:.1f}). "
+                            f'Releasing its work for the swarm.')
+
+    # ------------------------------------------------------------ plan ----
+    def tick_plan(self, now):
+        if self.failed or self.pose is None:
+            return
+        if self.first_plan is None:
+            self.first_plan = now
+        if len(self.peers) < len(self.names) - 1 and now - self.first_plan < 2.5:
+            return                      # listen for the other robots before choosing anything
+        self._update_liveness(now)
+        merged = self.merged()
+        trav, near = build_costmap(merged, 2)
+        self._update_routes(merged, now)
+
+        if self.state == 'GUARD':
+            if now < self.hold_until:
+                return
+            self.state = 'EXPLORE'
+            self.replan_now = True
+        if self.state == 'ASSIST_HOLD':
+            if now < self.hold_until:
+                return
+            self.io.log(f'[{self.name}] ASSIST finished at last known spot of {self.assist_name}: '
+                        f'no response. Marked on the map; going back to exploring.')
+            self.io.send_event(dict(type='ASSIST_DONE', lost=self.assist_name,
+                                    **{'from': self.name}))
+            self.assisted.add(self.assist_name)
+            self.state = 'EXPLORE'
+            self.replan_now = True
+        if self.state == 'ASSIST':
+            return
+
+        start = self._start_cell(trav)
+        if start is None:
+            return
+        D, P = dijkstra(trav, near, start)
+
+        # ---- should I go and look for a lost peer?  (nearest alive robot goes)
+        for ln, (lx, ly) in self.lost.items():
+            if ln in self.assisted:
+                continue
+            if self.assist_tries.get(ln, 0) >= 2:
+                self.assisted.add(ln)
+                self.io.log(f'[{self.name}] cannot get to {ln} (blocked) - leaving it marked on the map.')
+                continue
+            alive = self.alive_names(now)
+            nearest = min(alive, key=lambda n: (self._dist_to(n, lx, ly), self.names.index(n)))
+            if nearest == self.name:
+                reach = np.isfinite(D)
+                goal = nearest_cell(reach, w2c(lx, ly), 20)
+                path = extract_path(P, start, goal) if goal else None
+                if path:
+                    while len(path) > 2 and math.hypot(c2w(*path[-1])[0] - lx,
+                                                       c2w(*path[-1])[1] - ly) < 1.2:
+                        path.pop()                  # stop beside it, not on top of it
+                    self.path = self._smooth(path)
+                    self.target = c2w(*path[-1])
+                    self.assist_tries[ln] = self.assist_tries.get(ln, 0) + 1
+                    self.state = 'ASSIST'
+                    self.assist_name = ln
+                    self.io.log(f'[{self.name}] I am the closest robot to {ln}: going to its last '
+                                f'known position ({lx:.1f},{ly:.1f}) to check on it.')
+                    return
+            else:
+                self.assisted.add(ln)     # someone closer handles it; do not wait for them
+
+        clusters = [c for c in frontier_clusters(merged) if len(c) >= self.MIN_CLUSTER]
+
+        # ---- keep / drop the current target
+        if self.target is not None and self.state == 'EXPLORE':
+            tx, ty = self.target
+            still = any(math.hypot(c2w(*cell)[0] - tx, c2w(*cell)[1] - ty) < 1.5
+                        for cl in clusters for cell in cl)
+            if not still:
+                if self.target_len >= 3.5:
+                    self.pending_dead = (tx, ty)
+                self.target, self.path = None, []
+            else:
+                for n, p in self.peers.items():          # conflict resolution
+                    if n in self.lost or not p.get('target'):
+                        continue
+                    pt = p['target']
+                    if math.hypot(tx - pt[0], ty - pt[1]) < 3.0:
+                        mine = (math.hypot(self.pose[0] - tx, self.pose[1] - ty), self.idx)
+                        theirs = (math.hypot(p['x'] - pt[0], p['y'] - pt[1]), self.names.index(n))
+                        if theirs < mine:
+                            self.io.log(f'[{self.name}] {n} is closer to the frontier near '
+                                        f'({tx:.1f},{ty:.1f}) and claims it - I pick another one.')
+                            self._blacklist(tx, ty, now, 12.0)
+                            self.target, self.path = None, []
+                            break
+        if self.pending_check is not None:
+            if self.target_len >= 3.5:
+                self.pending_dead = self.pending_check
+            self.pending_check = None
+
+        if self.target is None:
+            choice, claimed = self._choose(D, clusters, merged, now)
+            if self.pending_dead is not None:
+                px, py = self.pending_dead
+                self.pending_dead = None
+                near = any(math.hypot(c2w(*cell)[0] - px, c2w(*cell)[1] - py) < self.DEAD_RADIUS
+                           and line_clear(merged, px, py, *c2w(*cell))
+                           for cl in clusters for cell in cl)
+                close = math.hypot(self.pose[0] - px, self.pose[1] - py) < 3.0
+                if close and not near and (choice is None or choice[2] >= 6.0):
+                    self._declare_dead_end(px, py)
+            if choice is None:
+                new = 'WAIT' if claimed else 'DONE'
+                if self.state != new:
+                    self.state = new
+                    self.path = []
+                    if new == 'WAIT':
+                        self.io.log(f'[{self.name}] every open frontier is already claimed by a '
+                                    f'peer - waiting here (will help when something frees up).')
+                    else:
+                        self.io.log(f'[{self.name}] no reachable frontier left: my part of the '
+                                    f'exploration is DONE.')
+            else:
+                cell, (wx, wy), cost = choice
+                path = extract_path(P, start, cell)
+                if path:
+                    self.path = self._smooth(path)
+                    self.target = (wx, wy)
+                    self.target_len = sum(math.hypot(self.path[i + 1][0] - self.path[i][0],
+                                                     self.path[i + 1][1] - self.path[i][1])
+                                          for i in range(len(self.path) - 1))
+                    if self.state in ('DONE', 'WAIT'):
+                        self.io.log(f'[{self.name}] a frontier is free again - back to exploring.')
+                    self.state = 'EXPLORE'
+                    self.io.log(f'[{self.name}] new target ({wx:.1f},{wy:.1f}), '
+                                f'about {self.target_len:.0f} m away.')
+        self.replan_now = False
+
+    def _dist_to(self, n, x, y):
+        if n == self.name:
+            return math.hypot(self.pose[0] - x, self.pose[1] - y)
+        p = self.peers[n]
+        return math.hypot(p['x'] - x, p['y'] - y)
+
+    def _smooth(self, cells):
+        pts = [c2w(*c) for c in cells]
+        out = pts[::2]
+        if out[-1] != pts[-1]:
+            out.append(pts[-1])
+        return out
+
+    def _declare_dead_end(self, tx, ty):
+        if any(math.hypot(tx - ex, ty - ey) < 2.0 for ex, ey, _ in self.dead_ends):
+            return
+        self.dead_ends.append((tx, ty, self.name))
+        self.io.log(f'[{self.name}] DEAD END near ({tx:.1f},{ty:.1f}): branch fully seen, nothing '
+                    f'left (closed end or blocked passage). Telling my peers not to follow; '
+                    f'I will reroute.')
+        self.io.send_event(dict(type='DEAD_END', x=tx, y=ty, **{'from': self.name}))
+
+    def _choose(self, D, clusters, merged, now):
+        """-> ((cell, world_xy, cost) or None, any_claimed_frontier)"""
+        me = (self.pose[0], self.pose[1])
+        alive_peers = [(n, p) for n, p in self.peers.items() if n not in self.lost]
+        best, claimed = None, False
+        for cl in clusters:
+            cx = sum(c2w(*c)[0] for c in cl) / len(cl)
+            cy = sum(c2w(*c)[1] for c in cl) / len(cl)
+            if self._blacklisted(cx, cy, now):
+                continue
+            if any(math.hypot(cx - ex, cy - ey) < self.DEAD_RADIUS and line_clear(merged, ex, ey, cx, cy)
+                   for ex, ey, _ in self.dead_ends):
+                continue
+            bc, bcell = float('inf'), None
+            for (ix, iy) in cl:
+                for dx in range(-2, 3):
+                    for dy in range(-2, 3):
+                        nx, ny = ix + dx, iy + dy
+                        if inside(nx, ny) and D[ny, nx] < bc:
+                            bc, bcell = D[ny, nx], (nx, ny)
+            if bcell is None or not math.isfinite(bc):
+                continue
+            cost = bc * RES
+            d_me = math.hypot(cx - me[0], cy - me[1])
+            skip = False
+            for n, p in alive_peers:
+                if p.get('target') and math.hypot(cx - p['target'][0], cy - p['target'][1]) < 3.0:
+                    skip = True                       # a peer already claimed this area
+                if math.hypot(cx - p['x'], cy - p['y']) < d_me - 1.0:
+                    cost += 8.0                       # a peer is much closer to it
+            if skip:
+                claimed = True
+                continue
+            if best is None or cost < best[2]:
+                best = (bcell, c2w(*bcell), cost)
+        return best, claimed
+
+    # --------------------------------------------------------- control ----
+    def tick_control(self, now):
+        """10 Hz.  Sends one velocity command."""
+        if self.failed or self.pose is None or self.scan is None:
+            return
+        x, y, yaw = self.pose
+        if self.state in ('EXPLORE', 'ASSIST') and self.path and now >= self.backoff_until:
+            self.hist.append((now, x, y))
+            self.hist = [h for h in self.hist if now - h[0] < 8.0]
+        else:
+            self.hist = []
+
+        if self.state in ('GUARD', 'ASSIST_HOLD', 'DONE', 'WAIT'):
+            self.io.send_cmd(0.0, 0.0)
+            return
+        if now < self.backoff_until:
+            self.io.send_cmd(-0.2, 0.0)
+            return
+        if not self.path:
+            self.io.send_cmd(0.0, 0.0)
+            return
+
+        while len(self.path) > 1 and math.hypot(self.path[0][0] - x, self.path[0][1] - y) < 0.35:
+            self.path.pop(0)
+        gx, gy = self.path[-1]
+        if len(self.path) == 1 and math.hypot(gx - x, gy - y) < 0.5:
+            self.path = []
+            self.io.send_cmd(0.0, 0.0)
+            if self.state == 'ASSIST':
+                self.state = 'ASSIST_HOLD'
+                self.hold_until = now + self.ASSIST_HOLD
+            else:
+                self._arrived(now)
+            return
+
+        # stuck detection
+        if len(self.hist) > 20 and now - self.hist[0][0] > 7.5:
+            if math.hypot(x - self.hist[0][1], y - self.hist[0][2]) < 0.10 and self.wait_ticks == 0:
+                blockers = [n for n, (lx, ly) in self.lost.items()
+                            if math.hypot(lx - x, ly - y) < 2.0]
+                if blockers:
+                    self.io.log(f'[{self.name}] corridor BLOCKED by disabled {blockers[0]} - cannot '
+                                f'pass (1.5 m tunnel). Rerouting; this needs manual recovery.')
+                else:
+                    self.io.log(f'[{self.name}] STUCK - backing up and choosing another target.')
+                if self.target:
+                    self._blacklist(self.target[0], self.target[1], now, 30.0)
+                self.backoff_until = now + 1.5
+                self.path, self.target = [], None
+                if self.state == 'ASSIST':
+                    self.state = 'EXPLORE'
+                    self.assisted.add(self.assist_name)
+                self.hist = []
+                return
+
+        tx, ty = self.path[-1]
+        for p in self.path:
+            if math.hypot(p[0] - x, p[1] - y) >= 0.6:
+                tx, ty = p
+                break
+        err = wrap(math.atan2(ty - y, tx - x) - yaw)
+
+        # another robot ahead?  keep right so two robots can pass in a 1.5 m corridor
+        bias = 0.0
+        for n, p in self.peers.items():
+            dx, dy = p['x'] - x, p['y'] - y
+            fx = dx * math.cos(yaw) + dy * math.sin(yaw)
+            fy = -dx * math.sin(yaw) + dy * math.cos(yaw)
+            if 0.0 < fx < 1.8 and abs(fy) < 0.8:
+                bias = 0.4
+            if 0.0 < fx < 0.6 and abs(fy) < 0.3:
+                self.wait_ticks += 1
+                limit = 25 if self.idx > self.names.index(n) else 70     # lower id has priority
+                if self.wait_ticks > limit:
+                    self.io.log(f'[{self.name}] corridor jam with {n}: backing up to let it pass.')
+                    self.backoff_until = now + 1.8
+                    self.wait_ticks = 0
+                self.io.send_cmd(0.0, 0.0)
+                return
+        self.wait_ticks = 0
+        if bias:
+            h = math.atan2(ty - y, tx - x)
+            tx += bias * math.sin(h)
+            ty -= bias * math.cos(h)
+            err = wrap(math.atan2(ty - y, tx - x) - yaw)
+
+        front = self._front_min()
+        if front < self.SAFE_FRONT and abs(err) < 0.8:
+            self.io.send_cmd(0.0, 0.5 * self._open_side())     # obstacle the map does not know yet
+            return
+        if abs(err) > 0.6:
+            v, w = 0.0, max(-self.W_MAX, min(self.W_MAX, 2.0 * err))
+        else:
+            v = self.V_MAX * (1.0 - 0.5 * abs(err) / 0.6)
+            v = min(v, max(0.0, (front - 0.35) * 0.8))
+            w = max(-self.W_MAX, min(self.W_MAX, 2.2 * err))
+        self.io.send_cmd(v, w)
+
+    def _arrived(self, now):
+        """Reached the end of my path: remember it for the dead-end check, ask for a new plan."""
+        if self.target is not None:
+            self._blacklist(self.target[0], self.target[1], now, 20.0)
+            self.pending_check = self.target
+        self.target = None
+        self.replan_now = True
+
+    # ------------------------------------------------------------ comms ---
+    def heartbeat(self, now):
+        if self.failed or self.pose is None:
+            return None
+        d = dict(id=self.name, x=round(self.pose[0], 2), y=round(self.pose[1], 2),
+                 yaw=round(self.pose[2], 2), state=self.state,
+                 target=[round(self.target[0], 2), round(self.target[1], 2)] if self.target else None)
+        self.io.send_heartbeat(d)
+        return d
+
+    def local_state(self):
+        return self.map.state()
