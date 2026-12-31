@@ -4,7 +4,6 @@ Simulation of four rescue robots finding and rescuing six trapped miners in a tu
 Built with ROS 2 Jazzy, Gazebo Harmonic and RViz2.
 
 Team: Namitha P, Sthuthi Maiya, Umme Haani, Nandhitha H
-Guide: Deeksha B S, JSS Academy of Technical Education, Bengaluru
 
 ## How to run
 1. bash scripts/run_silkyara.sh
