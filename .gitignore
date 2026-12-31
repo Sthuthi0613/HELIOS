@@ -13,3 +13,10 @@ backup/
 *.bak
 *backup*.sdf
 *.fixA_works
+backup/
+*.FINAL
+*.before*
+*.backup
+*.bak
+*backup*.sdf
+*.fixA_works
