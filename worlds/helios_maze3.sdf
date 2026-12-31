@@ -1,0 +1,2930 @@
+
+<sdf version="1.9">
+<world name="helios_world">
+<gravity>0 0 -9.8</gravity>
+<physics name="default" type="ode">
+<max_step_size>0.01</max_step_size>
+<real_time_factor>3</real_time_factor>
+</physics>
+<scene><ambient>0.06 0.06 0.08 1</ambient><background>0.01 0.01 0.02 1</background><shadows>false</shadows></scene>
+<light name="maze_sun" type="directional">
+<pose>0 0 20 0 0 0</pose>
+<cast_shadows>true</cast_shadows>
+<diffuse>0.12 0.12 0.16 1</diffuse>
+<direction>-0.5 0.2 -1</direction>
+</light>
+
+<model name="maze_floor">
+<static>true</static>
+<link name="floor">
+<collision name="collision">
+<geometry><box><size>22.5 22.5 0.2</size></box></geometry>
+</collision>
+<visual name="visual">
+<geometry><box><size>22.5 22.5 0.2</size></box></geometry>
+<material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material>
+</visual>
+<pose>0 0 -0.1 0 0 0</pose>
+</link>
+</model>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+<plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+<plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+  <render_engine>ogre2</render_engine>
+</plugin>
+<plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+\n<model name="dirt_floor">
+<static>true</static>
+<link name="link">
+<visual name="d1_1"><pose>-9 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_1"><pose>-7.5 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_2"><pose>-7.5 -7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_3"><pose>-7.5 -6 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_4"><pose>-7.5 -4.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_5"><pose>-7.5 -3 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_6"><pose>-7.5 -1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_7"><pose>-7.5 0 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_8"><pose>-7.5 1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_9"><pose>-7.5 3 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d2_10"><pose>-7.5 4.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d3_1"><pose>-6 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d3_5"><pose>-6 -3 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d3_8"><pose>-6 1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d3_10"><pose>-6 4.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d3_11"><pose>-6 6 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d3_12"><pose>-6 7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d3_13"><pose>-6 9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d4_1"><pose>-4.5 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d4_2"><pose>-4.5 -7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d4_3"><pose>-4.5 -6 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d4_5"><pose>-4.5 -3 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d4_10"><pose>-4.5 4.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d5_1"><pose>-3 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d5_8"><pose>-3 1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d5_10"><pose>-3 4.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d5_11"><pose>-3 6 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d5_12"><pose>-3 7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d5_13"><pose>-3 9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d6_1"><pose>-1.5 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d6_8"><pose>-1.5 1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d6_10"><pose>-1.5 4.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_0"><pose>0 -10.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_1"><pose>0 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_2"><pose>0 -7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_3"><pose>0 -6 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_6"><pose>0 -1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_7"><pose>0 0 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_8"><pose>0 1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_9"><pose>0 3 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_10"><pose>0 4.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_11"><pose>0 6 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_12"><pose>0 7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d7_13"><pose>0 9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d8_1"><pose>1.5 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d8_6"><pose>1.5 -1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d8_12"><pose>1.5 7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d8_13"><pose>1.5 9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d9_1"><pose>3 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d9_6"><pose>3 -1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d9_12"><pose>3 7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d10_1"><pose>4.5 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d10_2"><pose>4.5 -7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d10_3"><pose>4.5 -6 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d10_5"><pose>4.5 -3 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d10_6"><pose>4.5 -1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d10_7"><pose>4.5 0 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d10_8"><pose>4.5 1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d10_9"><pose>4.5 3 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d11_1"><pose>6 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d11_6"><pose>6 -1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d11_12"><pose>6 7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_1"><pose>7.5 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_2"><pose>7.5 -7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_3"><pose>7.5 -6 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_4"><pose>7.5 -4.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_5"><pose>7.5 -3 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_6"><pose>7.5 -1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_7"><pose>7.5 0 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_8"><pose>7.5 1.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_9"><pose>7.5 3 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_10"><pose>7.5 4.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_11"><pose>7.5 6 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d12_12"><pose>7.5 7.5 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<visual name="d13_1"><pose>9 -9 0.002 0 0 0</pose><geometry><box><size>1.5 1.5 0.004</size></box></geometry><material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+</link>
+</model>
+
+<model name="wall_14_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_2">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-7.5 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-6 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-4.5 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-3 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-1.5 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>1.5 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>3 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_10">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>4.5 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>6 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_12">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>7.5 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_14_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 -10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_13_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 -9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_13_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 -9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-9 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-6 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-3 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-1.5 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>1.5 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>3 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>6 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>9 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_12_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 -7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-6 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-3 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-1.5 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>1.5 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>3 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>6 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_11_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 -6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-6 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-4.5 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-3 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-1.5 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="debris_10_7">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 1.6</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 1.6</size></box></geometry>
+<material><ambient>0.45 0.30 0.15 1</ambient><diffuse>0.45 0.30 0.15 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rubble.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>0 -4.5 0.8 0 0 0</pose>
+</link>
+</model>
+
+<model name="heap_10_7">
+<static>true</static>
+<link name="link">
+<visual name="r0"><pose>0.29 -0.37 0.40 0.33 -0.23 0.27</pose><geometry><box><size>0.63 0.56 0.51</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r1"><pose>0.29 -0.34 0.30 0.10 0.36 1.79</pose><geometry><box><size>0.67 0.60 0.49</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r2"><pose>-0.19 -0.32 0.21 -0.15 0.25 0.56</pose><geometry><box><size>0.66 0.89 0.36</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r3"><pose>0.19 0.06 0.38 -0.00 0.03 2.41</pose><geometry><box><size>0.73 0.76 0.44</size></box></geometry><material><ambient>0.40 0.32 0.22 1</ambient><diffuse>0.40 0.32 0.22 1</diffuse></material></visual>
+<visual name="r4"><pose>0.26 0.18 0.28 0.06 0.02 2.71</pose><geometry><box><size>0.69 0.87 0.44</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<pose>0 -4.5 1.6 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>1.5 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>3 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="rockfall_10_10">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 1.6</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 1.6</size></box></geometry>
+<material><ambient>0.45 0.30 0.15 1</ambient><diffuse>0.45 0.30 0.15 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rubble.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>4.5 -4.5 0.8 0 0 0</pose>
+</link>
+</model>
+
+<model name="heap_10_10">
+<static>true</static>
+<link name="link">
+<visual name="r0"><pose>0.01 -0.30 0.38 0.35 -0.06 2.98</pose><geometry><box><size>0.79 0.62 0.60</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r1"><pose>-0.14 -0.13 0.40 0.24 -0.34 0.29</pose><geometry><box><size>0.53 0.72 0.55</size></box></geometry><material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material></visual>
+<visual name="r2"><pose>0.18 0.13 0.43 0.26 -0.17 1.20</pose><geometry><box><size>0.61 0.78 0.37</size></box></geometry><material><ambient>0.40 0.32 0.22 1</ambient><diffuse>0.40 0.32 0.22 1</diffuse></material></visual>
+<visual name="r3"><pose>0.10 -0.01 0.29 -0.17 0.19 1.23</pose><geometry><box><size>0.77 0.51 0.47</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r4"><pose>0.04 0.35 0.40 0.29 -0.18 1.29</pose><geometry><box><size>0.87 0.70 0.39</size></box></geometry><material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material></visual>
+<pose>4.5 -4.5 1.6 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>6 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_10_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 -4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_9_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 -3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_9_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 -3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_9_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-3 -3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_9_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-1.5 -3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="debris_9_7">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 1.6</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 1.6</size></box></geometry>
+<material><ambient>0.45 0.30 0.15 1</ambient><diffuse>0.45 0.30 0.15 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rubble.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>0 -3 0.8 0 0 0</pose>
+</link>
+</model>
+
+<model name="heap_9_7">
+<static>true</static>
+<link name="link">
+<visual name="r0"><pose>-0.38 -0.31 0.46 -0.39 0.26 0.57</pose><geometry><box><size>0.64 0.85 0.59</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r1"><pose>0.06 0.41 0.41 0.01 0.09 2.10</pose><geometry><box><size>0.61 0.56 0.48</size></box></geometry><material><ambient>0.40 0.32 0.22 1</ambient><diffuse>0.40 0.32 0.22 1</diffuse></material></visual>
+<visual name="r2"><pose>0.27 -0.10 0.37 -0.32 0.11 0.19</pose><geometry><box><size>0.52 0.86 0.54</size></box></geometry><material><ambient>0.40 0.32 0.22 1</ambient><diffuse>0.40 0.32 0.22 1</diffuse></material></visual>
+<visual name="r3"><pose>0.09 -0.36 0.34 0.03 0.36 1.90</pose><geometry><box><size>0.53 0.58 0.39</size></box></geometry><material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material></visual>
+<visual name="r4"><pose>-0.22 -0.14 0.31 -0.30 0.28 3.08</pose><geometry><box><size>0.53 0.58 0.44</size></box></geometry><material><ambient>0.40 0.32 0.22 1</ambient><diffuse>0.40 0.32 0.22 1</diffuse></material></visual>
+<pose>0 -3 1.6 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_9_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>1.5 -3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_9_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>3 -3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_9_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>6 -3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_9_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 -3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_9_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 -3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_8_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 -1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_8_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 -1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_8_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-6 -1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_8_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-4.5 -1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_8_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-3 -1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_8_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-1.5 -1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_8_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 -1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_8_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 -1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-6 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-4.5 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-3 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-1.5 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>1.5 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>3 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>6 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_7_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 0 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_6_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_6_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="rockfall_6_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 1.6</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 1.6</size></box></geometry>
+<material><ambient>0.45 0.30 0.15 1</ambient><diffuse>0.45 0.30 0.15 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rubble.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-4.5 1.5 0.8 0 0 0</pose>
+</link>
+</model>
+
+<model name="heap_6_4">
+<static>true</static>
+<link name="link">
+<visual name="r0"><pose>0.22 0.22 0.31 0.15 0.01 0.64</pose><geometry><box><size>0.69 0.69 0.37</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r1"><pose>0.23 -0.18 0.42 -0.33 0.28 1.61</pose><geometry><box><size>0.88 0.64 0.52</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r2"><pose>0.25 -0.15 0.26 0.25 0.39 2.64</pose><geometry><box><size>0.86 0.64 0.41</size></box></geometry><material><ambient>0.40 0.32 0.22 1</ambient><diffuse>0.40 0.32 0.22 1</diffuse></material></visual>
+<visual name="r3"><pose>-0.27 -0.01 0.45 0.39 0.23 1.46</pose><geometry><box><size>0.82 0.83 0.53</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r4"><pose>0.44 0.41 0.31 -0.22 -0.22 0.61</pose><geometry><box><size>0.58 0.74 0.44</size></box></geometry><material><ambient>0.40 0.32 0.22 1</ambient><diffuse>0.40 0.32 0.22 1</diffuse></material></visual>
+<pose>-4.5 1.5 1.6 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_6_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>1.5 1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_6_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>3 1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_6_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>6 1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_6_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_6_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 1.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-6 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-4.5 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-3 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-1.5 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>1.5 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>3 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>6 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_5_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 3 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_4_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_4_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_4_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>1.5 4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_4_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>3 4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_4_10">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>4.5 4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_4_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>6 4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_4_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_4_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 4.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_2">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-7.5 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-4.5 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>-1.5 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>1.5 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>3 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_10">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>4.5 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>6 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_3_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 6 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_2_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_2_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_2_2">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-7.5 7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_2_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-4.5 7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_2_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-1.5 7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="rockfall_2_10">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 1.6</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 1.6</size></box></geometry>
+<material><ambient>0.45 0.30 0.15 1</ambient><diffuse>0.45 0.30 0.15 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rubble.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>4.5 7.5 0.8 0 0 0</pose>
+</link>
+</model>
+
+<model name="heap_2_10">
+<static>true</static>
+<link name="link">
+<visual name="r0"><pose>-0.02 0.14 0.49 -0.33 0.13 2.82</pose><geometry><box><size>0.58 0.75 0.58</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r1"><pose>-0.06 0.12 0.26 0.36 0.18 1.44</pose><geometry><box><size>0.81 0.80 0.47</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r2"><pose>-0.43 0.08 0.31 0.12 0.09 1.85</pose><geometry><box><size>0.80 0.53 0.39</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<visual name="r3"><pose>-0.33 -0.44 0.44 0.12 0.02 2.89</pose><geometry><box><size>0.69 0.87 0.39</size></box></geometry><material><ambient>0.40 0.32 0.22 1</ambient><diffuse>0.40 0.32 0.22 1</diffuse></material></visual>
+<visual name="r4"><pose>-0.42 -0.26 0.40 0.21 -0.14 1.69</pose><geometry><box><size>0.67 0.85 0.56</size></box></geometry><material><ambient>0.30 0.25 0.20 1</ambient><diffuse>0.30 0.25 0.20 1</diffuse></material></visual>
+<pose>4.5 7.5 1.6 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_2_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_2_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 7.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_2">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-7.5 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-4.5 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-1.5 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>0.75</radius><length>2.5</length></cylinder></geometry><material><ambient>0.33 0.33 0.38 1</ambient><diffuse>0.33 0.33 0.38 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material></visual>
+<pose>3 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_10">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>4.5 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>6 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_12">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>7.5 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_1_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 9 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-10.5 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-9 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_2">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-7.5 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-6 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-4.5 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-3 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>-1.5 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_7">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>0 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>1.5 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>3 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_10">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>4.5 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>6 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_12">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>7.5 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>9 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="wall_0_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>1.5 1.5 2.5</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>1.5 1.5 2.5</size></box></geometry>
+<material><ambient>0.35 0.35 0.4 1</ambient><diffuse>0.35 0.35 0.4 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/rock.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>10.5 10.5 1.25 0 0 0</pose>
+</link>
+</model>
+
+<model name="pebble_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.219245 0.177806 0.0384656</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.219245 0.177806 0.0384656</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-9.4391 -8.76008 0.0192328 0 0 1.60196</pose>
+</link>
+</model>
+
+<model name="pebble_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.132959 0.0804719 0.0316019</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.132959 0.0804719 0.0316019</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-7.47649 -9.4813 0.0158009 0 0 2.47743</pose>
+</link>
+</model>
+
+<model name="pebble_2">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.158677 0.142202 0.0333471</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.158677 0.142202 0.0333471</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-7.52651 -7.27481 0.0166736 0 0 1.72187</pose>
+</link>
+</model>
+
+<model name="pebble_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.181392 0.0833439 0.0264662</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.181392 0.0833439 0.0264662</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-7.80869 -4.9578 0.0132331 0 0 2.77144</pose>
+</link>
+</model>
+
+<model name="pebble_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.135893 0.113262 0.0340921</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.135893 0.113262 0.0340921</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-7.67439 -2.52664 0.017046 0 0 1.57528</pose>
+</link>
+</model>
+
+<model name="pebble_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.257676 0.191337 0.0328481</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.257676 0.191337 0.0328481</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-7.49225 -3.25234 0.0164241 0 0 2.86063</pose>
+</link>
+</model>
+
+<model name="pebble_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.113058 0.108877 0.0316318</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.113058 0.108877 0.0316318</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-7.86287 -1.87838 0.0158159 0 0 0.226674</pose>
+</link>
+</model>
+
+<model name="pebble_7">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.228902 0.159231 0.0273167</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.228902 0.159231 0.0273167</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-7.21606 -1.10297 0.0136583 0 0 0.443235</pose>
+</link>
+</model>
+
+<model name="pebble_8">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.187707 0.198785 0.0309739</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.187707 0.198785 0.0309739</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-7.78041 0.452504 0.0154869 0 0 2.58058</pose>
+</link>
+</model>
+
+<model name="pebble_9">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.17583 0.122794 0.0310571</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.17583 0.122794 0.0310571</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-7.29368 0.494073 0.0155286 0 0 0.285801</pose>
+</link>
+</model>
+
+<model name="pebble_10">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.15967 0.154871 0.0252712</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.15967 0.154871 0.0252712</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-7.44595 2.94046 0.0126356 0 0 1.58801</pose>
+</link>
+</model>
+
+<model name="pebble_11">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.107126 0.17348 0.0289835</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.107126 0.17348 0.0289835</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-5.5283 -9.39522 0.0144917 0 0 0.838383</pose>
+</link>
+</model>
+
+<model name="pebble_12">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.173071 0.144392 0.03919</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.173071 0.144392 0.03919</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-5.65041 -2.82403 0.019595 0 0 1.59583</pose>
+</link>
+</model>
+
+<model name="pebble_13">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.223877 0.131038 0.0258629</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.223877 0.131038 0.0258629</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-5.79958 -3.41054 0.0129314 0 0 0.224484</pose>
+</link>
+</model>
+
+<model name="pebble_14">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.255299 0.134453 0.0259993</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.255299 0.134453 0.0259993</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-6.41626 4.85623 0.0129997 0 0 1.05137</pose>
+</link>
+</model>
+
+<model name="pebble_15">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.268863 0.196306 0.0356431</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.268863 0.196306 0.0356431</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-5.8783 5.54321 0.0178215 0 0 0.811875</pose>
+</link>
+</model>
+
+<model name="pebble_16">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.137057 0.133482 0.0329663</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.137057 0.133482 0.0329663</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-5.56775 7.62867 0.0164831 0 0 2.08369</pose>
+</link>
+</model>
+
+<model name="pebble_17">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.103318 0.140678 0.0255542</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.103318 0.140678 0.0255542</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-5.69632 9.4945 0.0127771 0 0 3.03196</pose>
+</link>
+</model>
+
+<model name="pebble_18">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.177792 0.1394 0.0372838</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.177792 0.1394 0.0372838</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-4.06536 -7.89372 0.0186419 0 0 2.5873</pose>
+</link>
+</model>
+
+<model name="pebble_19">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.249812 0.164807 0.0301406</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.249812 0.164807 0.0301406</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-4.31226 -5.51756 0.0150703 0 0 1.97153</pose>
+</link>
+</model>
+
+<model name="pebble_20">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.212581 0.185583 0.0252138</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.212581 0.185583 0.0252138</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-4.01812 4.83699 0.0126069 0 0 1.3353</pose>
+</link>
+</model>
+
+<model name="pebble_21">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.143598 0.115167 0.029229</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.143598 0.115167 0.029229</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-2.62946 4.67054 0.0146145 0 0 1.4243</pose>
+</link>
+</model>
+
+<model name="pebble_22">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.159207 0.198189 0.0304621</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.159207 0.198189 0.0304621</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-3.23096 4.00362 0.0152311 0 0 1.00296</pose>
+</link>
+</model>
+
+<model name="pebble_23">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.1151 0.113471 0.03003</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.1151 0.113471 0.03003</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-3.28213 5.68296 0.015015 0 0 2.03366</pose>
+</link>
+</model>
+
+<model name="pebble_24">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.170916 0.115958 0.033802</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.170916 0.115958 0.033802</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-1.18296 4.14387 0.016901 0 0 1.95198</pose>
+</link>
+</model>
+
+<model name="pebble_25">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.170113 0.119136 0.0381864</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.170113 0.119136 0.0381864</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>0.157544 -7.28401 0.0190932 0 0 3.05266</pose>
+</link>
+</model>
+
+<model name="pebble_26">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.250352 0.187033 0.0256568</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.250352 0.187033 0.0256568</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>0.224156 -5.85678 0.0128284 0 0 1.94473</pose>
+</link>
+</model>
+
+<model name="pebble_27">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.272713 0.125194 0.0345568</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.272713 0.125194 0.0345568</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-0.414908 -0.458138 0.0172784 0 0 1.3993</pose>
+</link>
+</model>
+
+<model name="pebble_28">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.234688 0.140357 0.0369655</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.234688 0.140357 0.0369655</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-0.0107057 4.00331 0.0184827 0 0 1.65912</pose>
+</link>
+</model>
+
+<model name="pebble_29">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.23128 0.104626 0.0289834</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.23128 0.104626 0.0289834</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>-0.247806 5.57445 0.0144917 0 0 2.29347</pose>
+</link>
+</model>
+
+<model name="pebble_30">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.223065 0.172036 0.0321852</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.223065 0.172036 0.0321852</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>-0.00605122 5.88256 0.0160926 0 0 1.91262</pose>
+</link>
+</model>
+
+<model name="pebble_31">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.211807 0.0960129 0.0353933</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.211807 0.0960129 0.0353933</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>1.33177 -1.34847 0.0176967 0 0 1.4955</pose>
+</link>
+</model>
+
+<model name="pebble_32">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.188131 0.165065 0.0282654</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.188131 0.165065 0.0282654</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>1.97251 7.09952 0.0141327 0 0 0.885185</pose>
+</link>
+</model>
+
+<model name="pebble_33">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.156101 0.0903025 0.0332361</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.156101 0.0903025 0.0332361</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>1.76717 9.4933 0.0166181 0 0 1.46613</pose>
+</link>
+</model>
+
+<model name="pebble_34">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.180901 0.112239 0.0395216</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.180901 0.112239 0.0395216</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>1.45897 9.3199 0.0197608 0 0 0.650495</pose>
+</link>
+</model>
+
+<model name="pebble_35">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.208606 0.1558 0.0303933</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.208606 0.1558 0.0303933</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>4.74749 -7.73819 0.0151967 0 0 0.86666</pose>
+</link>
+</model>
+
+<model name="pebble_36">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.10447 0.0804309 0.0322921</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.10447 0.0804309 0.0322921</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>4.23138 -5.60229 0.0161461 0 0 1.52426</pose>
+</link>
+</model>
+
+<model name="pebble_37">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.156894 0.180828 0.0301594</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.156894 0.180828 0.0301594</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>4.30195 -1.85929 0.0150797 0 0 0.00539828</pose>
+</link>
+</model>
+
+<model name="pebble_38">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.228344 0.188188 0.038896</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.228344 0.188188 0.038896</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>4.83911 -1.87996 0.019448 0 0 0.898482</pose>
+</link>
+</model>
+
+<model name="pebble_39">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.266575 0.170679 0.026146</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.266575 0.170679 0.026146</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>4.39016 1.86997 0.013073 0 0 2.64819</pose>
+</link>
+</model>
+
+<model name="pebble_40">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.268406 0.109919 0.0292843</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.268406 0.109919 0.0292843</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>4.10171 1.83468 0.0146422 0 0 0.823757</pose>
+</link>
+</model>
+
+<model name="pebble_41">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.105222 0.171399 0.0314162</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.105222 0.171399 0.0314162</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>4.77318 3.28514 0.0157081 0 0 1.24013</pose>
+</link>
+</model>
+
+<model name="pebble_42">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.151517 0.0858772 0.0346674</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.151517 0.0858772 0.0346674</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>5.95086 7.75267 0.0173337 0 0 2.87301</pose>
+</link>
+</model>
+
+<model name="pebble_43">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.146034 0.168649 0.0292262</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.146034 0.168649 0.0292262</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>5.67076 7.41487 0.0146131 0 0 2.02374</pose>
+</link>
+</model>
+
+<model name="pebble_44">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.13012 0.0993988 0.0309155</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.13012 0.0993988 0.0309155</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>7.30084 -8.94268 0.0154578 0 0 0.644405</pose>
+</link>
+</model>
+
+<model name="pebble_45">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.176936 0.145734 0.0363887</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.176936 0.145734 0.0363887</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>7.45299 -7.66717 0.0181944 0 0 0.756665</pose>
+</link>
+</model>
+
+<model name="pebble_46">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.245685 0.104257 0.0305246</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.245685 0.104257 0.0305246</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>7.55587 -6.18071 0.0152623 0 0 0.0622534</pose>
+</link>
+</model>
+
+<model name="pebble_47">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.160877 0.0874471 0.030653</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.160877 0.0874471 0.030653</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>7.41388 -4.47583 0.0153265 0 0 0.860301</pose>
+</link>
+</model>
+
+<model name="pebble_48">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.255315 0.105916 0.0344444</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.255315 0.105916 0.0344444</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>7.12587 -4.4966 0.0172222 0 0 0.840165</pose>
+</link>
+</model>
+
+<model name="pebble_49">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.252763 0.184747 0.0393092</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.252763 0.184747 0.0393092</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>7.39976 -3.05414 0.0196546 0 0 0.0676126</pose>
+</link>
+</model>
+
+<model name="pebble_50">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.274291 0.138779 0.0370637</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.274291 0.138779 0.0370637</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>7.4252 -2.73631 0.0185319 0 0 0.226727</pose>
+</link>
+</model>
+
+<model name="pebble_51">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.194026 0.161849 0.0273157</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.194026 0.161849 0.0273157</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>7.24847 -1.89095 0.0136578 0 0 2.91862</pose>
+</link>
+</model>
+
+<model name="pebble_52">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.122617 0.148326 0.0250205</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.122617 0.148326 0.0250205</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>7.085 -1.22314 0.0125102 0 0 0.116534</pose>
+</link>
+</model>
+
+<model name="pebble_53">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.237492 0.0919334 0.0315615</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.237492 0.0919334 0.0315615</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>7.62647 0.0282531 0.0157807 0 0 0.931083</pose>
+</link>
+</model>
+
+<model name="pebble_54">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.196746 0.199565 0.0250173</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.196746 0.199565 0.0250173</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>7.26088 1.79049 0.0125086 0 0 0.863671</pose>
+</link>
+</model>
+
+<model name="pebble_55">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.142258 0.109647 0.0321296</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.142258 0.109647 0.0321296</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>7.64458 1.88377 0.0160648 0 0 2.9779</pose>
+</link>
+</model>
+
+<model name="pebble_56">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.146306 0.160083 0.0313002</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.146306 0.160083 0.0313002</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>7.49831 7.67446 0.0156501 0 0 2.868</pose>
+</link>
+</model>
+
+<model name="pebble_57">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.222862 0.10377 0.0313084</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.222862 0.10377 0.0313084</size></box></geometry>
+<material><ambient>0.30 0.28 0.25 1</ambient><diffuse>0.30 0.28 0.25 1</diffuse></material>
+</visual>
+<pose>8.5341 -9.16195 0.0156542 0 0 2.4709</pose>
+</link>
+</model>
+
+<model name="pebble_58">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>0.247601 0.107697 0.0296757</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>0.247601 0.107697 0.0296757</size></box></geometry>
+<material><ambient>0.22 0.20 0.18 1</ambient><diffuse>0.22 0.20 0.18 1</diffuse></material>
+</visual>
+<pose>8.70522 -8.53014 0.0148379 0 0 0.686473</pose>
+</link>
+</model>
+
+<model name="bump_0">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry><material><ambient>0.30 0.27 0.23 1</ambient><diffuse>0.30 0.27 0.23 1</diffuse></material></visual>
+<pose>-7.5 -6 -2.46 0 1.5708 0</pose>
+</link>
+</model>
+
+<model name="bump_1">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry><material><ambient>0.30 0.27 0.23 1</ambient><diffuse>0.30 0.27 0.23 1</diffuse></material></visual>
+<pose>-7.5 -1.5 -2.46 0 1.5708 0</pose>
+</link>
+</model>
+
+<model name="bump_2">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry><material><ambient>0.30 0.27 0.23 1</ambient><diffuse>0.30 0.27 0.23 1</diffuse></material></visual>
+<pose>7.5 -3 -2.46 0 1.5708 0</pose>
+</link>
+</model>
+
+<model name="bump_3">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry><material><ambient>0.30 0.27 0.23 1</ambient><diffuse>0.30 0.27 0.23 1</diffuse></material></visual>
+<pose>7.5 1.5 -2.46 0 1.5708 0</pose>
+</link>
+</model>
+
+<model name="bump_4">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry><material><ambient>0.30 0.27 0.23 1</ambient><diffuse>0.30 0.27 0.23 1</diffuse></material></visual>
+<pose>3 -1.5 -2.46 1.5708 0 0</pose>
+</link>
+</model>
+
+<model name="bump_5">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry><material><ambient>0.30 0.27 0.23 1</ambient><diffuse>0.30 0.27 0.23 1</diffuse></material></visual>
+<pose>-3 4.5 -2.46 1.5708 0 0</pose>
+</link>
+</model>
+
+<model name="bump_6">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry></collision>
+<visual name="visual"><geometry><cylinder><radius>2.5</radius><length>1.4</length></cylinder></geometry><material><ambient>0.30 0.27 0.23 1</ambient><diffuse>0.30 0.27 0.23 1</diffuse></material></visual>
+<pose>0 6 -2.46 0 1.5708 0</pose>
+</link>
+</model>
+
+<model name="seep_0">
+<static>true</static>
+<link name="link">
+<visual name="visual">
+<geometry><box><size>0.9 0.6 0.004</size></box></geometry>
+<material><ambient>0.05 0.12 0.2 1</ambient><diffuse>0.05 0.12 0.2 1</diffuse></material><transparency>0.35</transparency>
+</visual>
+<pose>0.1 -7.6 0.003 0 0 0</pose>
+</link>
+</model>
+
+<model name="seep_1">
+<static>true</static>
+<link name="link">
+<visual name="visual">
+<geometry><box><size>0.9 0.6 0.004</size></box></geometry>
+<material><ambient>0.05 0.12 0.2 1</ambient><diffuse>0.05 0.12 0.2 1</diffuse></material><transparency>0.35</transparency>
+</visual>
+<pose>0.1 -6.1 0.003 0 0 0.3</pose>
+</link>
+</model>
+
+<model name="seep_2">
+<static>true</static>
+<link name="link">
+<visual name="visual">
+<geometry><box><size>0.9 0.6 0.004</size></box></geometry>
+<material><ambient>0.05 0.12 0.2 1</ambient><diffuse>0.05 0.12 0.2 1</diffuse></material><transparency>0.35</transparency>
+</visual>
+<pose>-7.4 -4.6 0.003 0 0 0.6</pose>
+</link>
+</model>
+
+<model name="seep_3">
+<static>true</static>
+<link name="link">
+<visual name="visual">
+<geometry><box><size>0.9 0.6 0.004</size></box></geometry>
+<material><ambient>0.05 0.12 0.2 1</ambient><diffuse>0.05 0.12 0.2 1</diffuse></material><transparency>0.35</transparency>
+</visual>
+<pose>7.6 -0.1 0.003 0 0 0.9</pose>
+</link>
+</model>
+
+<model name="seep_4">
+<static>true</static>
+<link name="link">
+<visual name="visual">
+<geometry><box><size>0.9 0.6 0.004</size></box></geometry>
+<material><ambient>0.05 0.12 0.2 1</ambient><diffuse>0.05 0.12 0.2 1</diffuse></material><transparency>0.35</transparency>
+</visual>
+<pose>1.6 7.4 0.003 0 0 1.2</pose>
+</link>
+</model>
+
+<light type="point" name="lamp_0">
+<pose>-3 -9 2.2 0 0 0</pose>
+<diffuse>1 0.78 0.42 1</diffuse>
+<specular>0.3 0.25 0.15 1</specular>
+<attenuation><range>6</range><constant>0.3</constant><linear>0.12</linear><quadratic>0.04</quadratic></attenuation>
+<cast_shadows>false</cast_shadows>
+</light>
+
+<light type="point" name="lamp_1">
+<pose>3 -9 2.2 0 0 0</pose>
+<diffuse>1 0.78 0.42 1</diffuse>
+<specular>0.3 0.25 0.15 1</specular>
+<attenuation><range>6</range><constant>0.3</constant><linear>0.12</linear><quadratic>0.04</quadratic></attenuation>
+<cast_shadows>false</cast_shadows>
+</light>
+
+<light type="point" name="lamp_2">
+<pose>-7.5 -4.5 2.2 0 0 0</pose>
+<diffuse>1 0.78 0.42 1</diffuse>
+<specular>0.3 0.25 0.15 1</specular>
+<attenuation><range>6</range><constant>0.3</constant><linear>0.12</linear><quadratic>0.04</quadratic></attenuation>
+<cast_shadows>false</cast_shadows>
+</light>
+
+<light type="point" name="lamp_3">
+<pose>7.5 -4.5 2.2 0 0 0</pose>
+<diffuse>1 0.78 0.42 1</diffuse>
+<specular>0.3 0.25 0.15 1</specular>
+<attenuation><range>6</range><constant>0.3</constant><linear>0.12</linear><quadratic>0.04</quadratic></attenuation>
+<cast_shadows>false</cast_shadows>
+</light>
+
+<light type="point" name="lamp_4">
+<pose>0 1.5 2.2 0 0 0</pose>
+<diffuse>1 0.78 0.42 1</diffuse>
+<specular>0.3 0.25 0.15 1</specular>
+<attenuation><range>6</range><constant>0.3</constant><linear>0.12</linear><quadratic>0.04</quadratic></attenuation>
+<cast_shadows>false</cast_shadows>
+</light>
+
+<light type="point" name="lamp_5">
+<pose>4.5 -1.5 2.2 0 0 0</pose>
+<diffuse>1 0.78 0.42 1</diffuse>
+<specular>0.3 0.25 0.15 1</specular>
+<attenuation><range>6</range><constant>0.3</constant><linear>0.12</linear><quadratic>0.04</quadratic></attenuation>
+<cast_shadows>false</cast_shadows>
+</light>
+
+<model name="exit_sign">
+<static>true</static>
+<link name="link">
+<visual name="visual">
+<geometry><box><size>1.0 0.08 0.3</size></box></geometry>
+<material><ambient>0 0.6 0.2 1</ambient><diffuse>0 0.6 0.2 1</diffuse><emissive>0 1 0.3 1</emissive></material>
+</visual>
+<pose>0 -10.9 2.0 0 0 0</pose>
+</link>
+</model>
+
+<light type="point" name="exit_glow">
+<pose>0 -11.6 1.2 0 0 0</pose>
+<diffuse>0.7 0.9 1 1</diffuse>
+<specular>0.2 0.2 0.2 1</specular>
+<attenuation><range>9</range><constant>0.3</constant><linear>0.08</linear><quadratic>0.02</quadratic></attenuation>
+<cast_shadows>false</cast_shadows>
+</light>
+
+<model name="outside_ground">
+<static>true</static>
+<link name="link">
+<collision name="collision"><geometry><box><size>18 4.3 0.2</size></box></geometry></collision>
+<visual name="visual">
+<geometry><box><size>18 4.3 0.2</size></box></geometry>
+<material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse><pbr><metal><albedo_map>file:///home/maiya/HELIOS/textures/dirt.png</albedo_map><roughness>0.95</roughness><metalness>0.0</metalness></metal></pbr></material>
+</visual>
+<pose>0 -13.4 -0.1 0 0 0</pose>
+</link>
+</model>
+
+</world></sdf>

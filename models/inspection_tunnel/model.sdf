@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="inspection_tunnel">
+    <static>true</static>
+
+    <link name="left_wall">
+      <collision name="c"><geometry><box><size>12 0.3 2</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>12 0.3 2</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual>
+      <pose>0 1.8 1</pose>
+    </link>
+
+    <link name="right_wall">
+      <collision name="c"><geometry><box><size>12 0.3 2</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>12 0.3 2</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual>
+      <pose>0 -1.8 1</pose>
+    </link>
+
+    <link name="branch_wall_1">
+      <collision name="c"><geometry><box><size>0.3 5 2</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.3 5 2</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual>
+      <pose>2 4.2 1</pose>
+    </link>
+
+    <link name="branch_wall_2">
+      <collision name="c"><geometry><box><size>0.3 5 2</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.3 5 2</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual>
+      <pose>2 -4.2 1</pose>
+    </link>
+
+    <link name="branch_end_1">
+      <collision name="c"><geometry><box><size>4 0.3 2</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>4 0.3 2</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual>
+      <pose>4 6.6 1</pose>
+    </link>
+
+    <link name="branch_end_2">
+      <collision name="c"><geometry><box><size>4 0.3 2</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>4 0.3 2</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual>
+      <pose>4 -6.6 1</pose>
+    </link>
+
+    <link name="central_obstacle">
+      <collision name="c"><geometry><box><size>1 1 1</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><ambient>0.8 0.3 0.1 1</ambient></material></visual>
+      <pose>-3 0 0.5</pose>
+    </link>
+
+  </model>
+</sdf>
