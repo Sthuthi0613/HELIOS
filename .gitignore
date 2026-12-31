@@ -20,3 +20,4 @@ backup/
 *.bak
 *backup*.sdf
 *.fixA_works
+*_before_*
