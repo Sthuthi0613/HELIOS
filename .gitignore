@@ -6,3 +6,10 @@ __pycache__/
 alerts*.log
 run.log
 *.zip
+backup/
+*.FINAL
+*.before*
+*.backup
+*.bak
+*backup*.sdf
+*.fixA_works
